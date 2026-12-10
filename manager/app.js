@@ -7,7 +7,8 @@ let user=null,orders=[],photos={},authMode='login',liveChannel=null,refreshTimer
 let liveReloadTimer;
 function scheduleLiveReload(){clearTimeout(liveReloadTimer);liveReloadTimer=setTimeout(()=>loadOrders().catch(err=>console.warn('Falha ao sincronizar pedidos:',err)),700)}
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const messageTimers={};\nfunction msg(id,text,error=false){const el=$(id);clearTimeout(messageTimers[id]);el.textContent=text;el.style.color=error?'#ff8295':'#65d6a1';if(text)messageTimers[id]=setTimeout(()=>{el.textContent=''},5000)}
+const messageTimers={};
+function msg(id,text,error=false){const el=$(id);clearTimeout(messageTimers[id]);el.textContent=text;el.style.color=error?'#ff8295':'#65d6a1';if(text)messageTimers[id]=setTimeout(()=>{el.textContent=''},5000)}
 let toastTimer;
 function toast(text,error=false){const t=$('toast');clearTimeout(toastTimer);t.textContent=text;t.className='toast'+(error?' error':'');toastTimer=setTimeout(()=>t.className='toast',2000)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}

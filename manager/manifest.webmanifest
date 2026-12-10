@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Camadê3D Manager",
+  "short_name": "Camadê3D",
+  "description": "Gerencie pedidos, clientes e entregas da Camadê3D.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100d18",
+  "theme_color": "#100d18",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

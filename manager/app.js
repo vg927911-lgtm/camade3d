@@ -6,7 +6,8 @@ const $=id=>document.getElementById(id);
 let user=null,orders=[],photos={},authMode='login';
 const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function msg(id,text,error=false){$(id).textContent=text;$(id).style.color=error?'#ff8295':'#65d6a1'}
-function toast(text,error=false){const t=$('toast');t.textContent=text;t.className='toast'+(error?' error':'');setTimeout(()=>t.className='toast',3000)}
+let toastTimer;
+function toast(text,error=false){const t=$('toast');clearTimeout(toastTimer);t.textContent=text;t.className='toast'+(error?' error':'');toastTimer=setTimeout(()=>t.className='toast',2000)}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{authMode=b.dataset.mode;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));$('auth-submit').textContent=authMode==='login'?'Entrar':'Criar minha conta';$('auth-password').autocomplete=authMode==='login'?'current-password':'new-password';msg('auth-msg','')});
 $('auth-form').onsubmit=async e=>{e.preventDefault();const btn=$('auth-submit');btn.disabled=true;msg('auth-msg','Aguarde...');try{const email=$('auth-email').value.trim(),password=$('auth-password').value;if(authMode==='signup'){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{display_name:email.split('@')[0]}}});if(error)throw error;if(!data.session){msg('auth-msg','Conta criada! Confirme seu e-mail e depois entre.');return}}else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error}await start()}catch(err){msg('auth-msg',err.message||'Não foi possível entrar.',true)}finally{btn.disabled=false}};
@@ -23,31 +24,4 @@ const file=$('product-photo').files[0];if(file){if(file.size>10*1024*1024)throw 
 $('order-modal').classList.add('hidden');await loadOrders();toast(id?'Pedido atualizado!':'Pedido adicionado!')}catch(err){msg('order-msg',err.message||'Erro ao salvar pedido.',true)}finally{btn.disabled=false}};
 $('order-search').oninput=render;$('order-filter').onchange=render;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('order-modal').classList.add('hidden'));$('order-modal').onclick=e=>{if(e.target===$('order-modal'))$('order-modal').classList.add('hidden')};$('logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};supabase.auth.onAuthStateChange((_event,session)=>{if(!session){$('auth').classList.remove('hidden');$('app').classList.add('hidden')}});start().catch(err=>{console.error(err);$('auth').classList.remove('hidden');$('app').classList.add('hidden');msg('auth-msg',err.message||'Erro ao carregar o aplicativo.',true)});
 
-let deferredInstallPrompt=null;
-const installButton=$('install-app');
-const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-const isStandalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
-window.addEventListener('beforeinstallprompt',event=>{
-  event.preventDefault();
-  deferredInstallPrompt=event;
-});
-installButton?.addEventListener('click',async()=>{
-  if(isStandalone){alert('O Camadê3D Manager já está instalado neste dispositivo!');return}
-  if(deferredInstallPrompt){
-    deferredInstallPrompt.prompt();
-    const choice=await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt=null;
-    if(choice?.outcome==='accepted') installButton.textContent='✓ Aplicativo instalado';
-    return;
-  }
-  if(isIOS){
-    alert('Para instalar no iPhone: toque em Compartilhar no Safari e escolha “Adicionar à Tela de Início”.');
-  }else{
-    alert('Para instalar: abra este site no Google Chrome, toque nos três pontinhos (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”.');
-  }
-});
-window.addEventListener('appinstalled',()=>{
-  installButton.textContent='✓ Aplicativo instalado';
-  deferredInstallPrompt=null;
-});
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA indisponível:", err))); }

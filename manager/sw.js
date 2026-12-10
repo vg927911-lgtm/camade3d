@@ -1,4 +1,4 @@
-const CACHE = "camade3d-pwa-v2";
+const CACHE = "camade3d-pwa-v3";
 const SHELL = ["./", "./index.html", "./style.css", "./manifest.webmanifest", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));

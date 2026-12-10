@@ -23,4 +23,31 @@ const file=$('product-photo').files[0];if(file){if(file.size>10*1024*1024)throw 
 $('order-modal').classList.add('hidden');await loadOrders();toast(id?'Pedido atualizado!':'Pedido adicionado!')}catch(err){msg('order-msg',err.message||'Erro ao salvar pedido.',true)}finally{btn.disabled=false}};
 $('order-search').oninput=render;$('order-filter').onchange=render;document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('order-modal').classList.add('hidden'));$('order-modal').onclick=e=>{if(e.target===$('order-modal'))$('order-modal').classList.add('hidden')};$('logout').onclick=async()=>{await supabase.auth.signOut();location.reload()};supabase.auth.onAuthStateChange((_event,session)=>{if(!session){$('auth').classList.remove('hidden');$('app').classList.add('hidden')}});start().catch(err=>{console.error(err);$('auth').classList.remove('hidden');$('app').classList.add('hidden');msg('auth-msg',err.message||'Erro ao carregar o aplicativo.',true)});
 
+let deferredInstallPrompt=null;
+const installButton=$('install-app');
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone=window.matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  deferredInstallPrompt=event;
+});
+installButton?.addEventListener('click',async()=>{
+  if(isStandalone){alert('O Camadê3D Manager já está instalado neste dispositivo!');return}
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    const choice=await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt=null;
+    if(choice?.outcome==='accepted') installButton.textContent='✓ Aplicativo instalado';
+    return;
+  }
+  if(isIOS){
+    alert('Para instalar no iPhone: toque em Compartilhar no Safari e escolha “Adicionar à Tela de Início”.');
+  }else{
+    alert('Para instalar: abra este site no Google Chrome, toque nos três pontinhos (⋮) e escolha “Instalar app” ou “Adicionar à tela inicial”.');
+  }
+});
+window.addEventListener('appinstalled',()=>{
+  installButton.textContent='✓ Aplicativo instalado';
+  deferredInstallPrompt=null;
+});
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("PWA indisponível:", err))); }

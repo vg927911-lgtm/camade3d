@@ -1,1 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c09aff"/><stop offset="1" stop-color="#7040bd"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#100d18"/><rect x="48" y="48" width="416" height="416" rx="104" fill="url(#g)"/><path d="M151 176h210v44H151zm0 66h154v42H151zm0 66h116v42H151z" fill="#fff" opacity=".0"/><text x="256" y="298" font-family="Arial,sans-serif" font-size="126" font-weight="800" text-anchor="middle" fill="#fff">C3D</text><path d="M154 350h204" stroke="#eadcff" stroke-width="14" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#171022"/><stop offset=".55" stop-color="#09070f"/><stop offset="1" stop-color="#25103f"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8ff"/><stop offset=".35" stop-color="#bd71ff"/><stop offset="1" stop-color="#7024e8"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#555064"/><stop offset=".45" stop-color="#171421"/><stop offset="1" stop-color="#08070d"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="19" y="19" width="474" height="474" rx="99" fill="none" stroke="#9d42ff" stroke-width="5" opacity=".8" filter="url(#glow)"/>
+<path d="M74 360 Q34 250 130 173 L376 173 Q462 173 451 267" fill="none" stroke="#7024d9" stroke-width="13" opacity=".45" filter="url(#soft)"/>
+<path d="M74 360 Q34 250 130 173 L376 173 Q462 173 451 267" fill="none" stroke="url(#violet)" stroke-width="5" opacity=".95"/>
+<path d="M96 406 L416 406 L440 433 L72 433 Z" fill="#100d18" stroke="#8f51d8" stroke-width="4"/>
+<path d="M116 397 L396 397 L416 410 L96 410 Z" fill="#30223f" stroke="#6c3c9f" stroke-width="3"/>
+<!-- printed hollow cube -->
+<g filter="url(#glow)">
+ <path d="M174 260 L257 218 L340 260 L257 303 Z" fill="#a44dff" opacity=".92"/>
+ <path d="M174 260 L257 303 L257 394 L174 351 Z" fill="#5921a4" stroke="#d7a2ff" stroke-width="3"/>
+ <path d="M257 303 L340 260 L340 351 L257 394 Z" fill="#35135f" stroke="#c58aff" stroke-width="3"/>
+ <path d="M202 270 L257 242 L312 270 L257 298 Z" fill="#120d1d" stroke="#e5c8ff" stroke-width="3"/>
+ <path d="M202 270 L202 340 L257 369 L257 298 Z" fill="#130c20" stroke="#b66cff" stroke-width="3"/>
+ <path d="M257 298 L312 270 L312 340 L257 369 Z" fill="#090711" stroke="#9a51e7" stroke-width="3"/>
+ <path d="M174 260 L257 303 L340 260 M174 274 L257 317 L340 274 M174 288 L257 331 L340 288 M174 302 L257 345 L340 302 M174 316 L257 359 L340 316" fill="none" stroke="#d9a9ff" stroke-width="2" opacity=".7"/>
+</g>
+<!-- printer rails and extruder -->
+<path d="M107 109 H405" stroke="#7542a6" stroke-width="16" stroke-linecap="round"/>
+<path d="M107 109 H405" stroke="#d1a1ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M222 74 H290 L306 96 V147 L290 164 H222 L206 147 V96 Z" fill="url(#metal)" stroke="#b57aff" stroke-width="4"/>
+<path d="M225 91 H287 M225 105 H287" stroke="#5b526c" stroke-width="5" stroke-linecap="round"/>
+<path d="M231 164 H281 L271 196 H241 Z" fill="#242033" stroke="#bd82ff" stroke-width="4"/>
+<path d="M241 196 H271 L260 222 H252 Z" fill="url(#violet)" stroke="#f0d8ff" stroke-width="2"/>
+<path d="M256 222 V234" stroke="#f5d9ff" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+<!-- crown -->
+<path d="M354 192 L369 151 L394 176 L421 145 L432 201 L354 214 Z" fill="url(#violet)" stroke="#f1d8ff" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+<path d="M359 218 L430 205" stroke="#d9a4ff" stroke-width="5" stroke-linecap="round"/>
+<!-- stars -->
+<path d="M119 221 L126 242 L147 249 L126 256 L119 277 L112 256 L91 249 L112 242 Z" fill="#dcb4ff" filter="url(#glow)"/>
+<path d="M395 300 L401 318 L419 324 L401 330 L395 348 L389 330 L371 324 L389 318 Z" fill="#a950ff" filter="url(#glow)"/>
+<circle cx="152" cy="130" r="4" fill="#e5c8ff"/><circle cx="367" cy="112" r="3" fill="#d6a8ff"/>
+</svg>

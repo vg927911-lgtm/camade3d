@@ -6,3 +6,6 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior: none;-webkit-text-size-a
 
 /* Tela inicial de carregamento */
 .splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 42%,#302044 0,#171020 42%,#100d18 78%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .35s ease,visibility .35s ease}.splash.done{opacity:0;visibility:hidden;pointer-events:none}.splash-mark{width:78px;height:78px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(135deg,#c09aff,#7040bd);font:800 24px 'Space Grotesk';box-shadow:0 0 45px #a879ff66}.splash-mark span{color:#eadcff}.splash-title{font:700 21px 'Space Grotesk';letter-spacing:.3px;color:#f6f1ff}.splash-loader{width:112px;height:3px;border-radius:9px;background:#3a2b4d;overflow:hidden;margin-top:4px}.splash-loader i{display:block;width:42%;height:100%;border-radius:9px;background:#b58aff;animation:splashMove 1.05s ease-in-out infinite alternate}@keyframes splashMove{from{transform:translateX(-5%)}to{transform:translateX(145%)}}
+
+/* Ação destrutiva nos cartões */
+.danger-mini{border-color:#713344;background:#321b29;color:#ff9aaa}.danger-mini:hover{background:#492132;border-color:#a94d68}.danger-mini:disabled{opacity:.5;cursor:wait}
